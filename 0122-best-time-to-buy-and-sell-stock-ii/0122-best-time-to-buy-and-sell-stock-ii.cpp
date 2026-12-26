@@ -1,19 +1,17 @@
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int n = prices.size(), profit = 0;
-        for(int i = 0; i < n; i++){
-            int j = i + 1;
+        int n = prices.size();
+        int currBuy = 0, currNotBuy = 0, aheadBuy = 0, aheadNotBuy = 0;
 
-            while(j < n && prices[j-1] < prices[j]) j++;
+        for(int i = (n-1); i >= 0; i--){
+            currBuy = max((aheadNotBuy - prices[i]), aheadBuy);
+            currNotBuy = max((aheadBuy + prices[i]), aheadNotBuy);
 
-            if(j > i) j--;
-            profit += (prices[j] - prices[i]);
-            // cout<<profit<<" ";
-
-            i = j;
+            aheadBuy = currBuy;
+            aheadNotBuy = currNotBuy;
         }
 
-        return profit;
+        return aheadBuy;
     }
 };
